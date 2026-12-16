@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './NewsSection.css';
+import { apiUrl } from '../apiBase';
 
 const NewsSection = () => {
   const [news, setNews] = useState([]);
@@ -15,7 +16,7 @@ const NewsSection = () => {
     setError(null);
     try {
       // Usamos nuestro propio endpoint API en Vercel como proxy
-      const proxyUrl = '/api/news';
+      const proxyUrl = apiUrl('/api/news');
       const response = await fetch(proxyUrl);
       
       if (!response.ok) {

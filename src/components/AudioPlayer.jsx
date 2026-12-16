@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './AudioPlayer.css';
+import { apiUrl } from '../apiBase';
 import logoPlaceholder from '../assets/ladocta-logo.jpg';
 import NewsSection from './NewsSection';
 import VideoSection from './VideoSection';
@@ -44,30 +45,13 @@ const AudioPlayer = () => {
   useEffect(() => {
     const fetchMetadata = async () => {
       try {
-        // Intentamos obtener metadatos. Usamos un proxy CORS si es necesario.
-        // URL directa de metadatos
-        const metadataUrl = 'https://stream.listafm.com.ar:8028/stats?sid=1&json=1';
-        
-        // Intentamos primero con corsproxy.io que suele ser más rápido y estable
-        try {
-          const response = await fetch(`https://corsproxy.io/?${encodeURIComponent(metadataUrl)}`);
-          if (!response.ok) throw new Error('Network response was not ok');
-          const data = await response.json();
-          updateTrackInfo(data);
-          return; // Éxito, salimos
-        } catch (e) {
-          console.warn('Fallo corsproxy.io, intentando allorigins...', e);
-        }
-
-        // Fallback a allorigins.win
-        const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(metadataUrl)}`;
-        const response = await fetch(proxyUrl);
-        const proxyData = await response.json();
-        const data = JSON.parse(proxyData.contents);
+        // Metadatos del stream a través de nuestro propio endpoint (evita CORS)
+        const response = await fetch(apiUrl('/api/nowplaying'));
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
         updateTrackInfo(data);
-
       } catch (error) {
-        console.log('Error al obtener metadatos (todos los intentos fallaron):', error);
+        console.log('Error al obtener metadatos:', error);
       }
     };
 

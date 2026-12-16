@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './VideoSection.css';
+import { apiUrl } from '../apiBase';
 
 const VideoSection = () => {
   const [videos, setVideos] = useState([]);
@@ -11,7 +12,7 @@ const VideoSection = () => {
     setLoading(true);
     setError(null);
     try {
-      const proxyUrl = '/api/videos';
+      const proxyUrl = apiUrl('/api/videos');
       const response = await fetch(proxyUrl);
       
       if (!response.ok) {

@@ -1,4 +1,8 @@
+import { applyCors } from './_cors.js';
+
 export default async function handler(req, res) {
+  if (applyCors(req, res)) return;
+
   // Primary Feed: "El Comercial" (includes images)
   const PRIMARY_FEED = "https://www.elcomercial.com.ar/rss/";
   // Fallback Feed: Google News (reliable, but fewer images)
@@ -26,8 +30,6 @@ export default async function handler(req, res) {
       data = await fetchFeed(FALLBACK_FEED);
     }
     
-    res.setHeader('Access-Control-Allow-Credentials', true);
-    res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Content-Type', 'application/xml');
     
     res.status(200).send(data);

@@ -1,4 +1,8 @@
+import { applyCors } from './_cors.js';
+
 export default async function handler(req, res) {
+  if (applyCors(req, res)) return;
+
   // Playlist ID for "Top 100 Songs Argentina" (YouTube Music)
   const PLAYLIST_ID = "PL4fGSI1pDJn4Kd7YEG9LbUqvt64PLs9Fo";
   const FEED_URL = `https://www.youtube.com/feeds/videos.xml?playlist_id=${PLAYLIST_ID}`;
@@ -10,9 +14,6 @@ export default async function handler(req, res) {
     }
     const data = await response.text();
     
-    // Set CORS headers
-    res.setHeader('Access-Control-Allow-Credentials', true);
-    res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Content-Type', 'application/xml');
     
     res.status(200).send(data);
